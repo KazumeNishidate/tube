@@ -2,6 +2,7 @@
 int   main(void);
 
 // setup.c
+void mk_rot2g(void);
 void mk_tdwg(void);
 void set_param(void);
 void gen_gr(void);

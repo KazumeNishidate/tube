@@ -8,9 +8,9 @@ void set_param(void){
   tb.n =  5;   // n >= m
   tb.m =  4;  
   tb.r_cc = 1.42;  // C-C distance (1.42 A)
-  tb.LZ = 20.0;    // Z dimension of the supercell
+  tb.LZ = 20.0;    // Z dimension of the supercell (A)
   tb.LZ1  = 5.0;   // z-coordinates of the 1st layer (A)
-  tb.LZ2  = tb.LZ1 + 3.45;  // layer to layer distance is 3.45 A
+  tb.LZ2  = tb.LZ1 + 3.35;  // layer to layer distance is 3.35 A
   
   tb.a1x = tb.r_cc*(3.0/2.0);        // unit vector: a1 x
   tb.a1y = tb.r_cc*(sqrt(3.0)/2.0);  //  	        y
@@ -80,6 +80,55 @@ void set_param(void){
   
   tb.nx = round((tb.aax-tb.bbx)/4.32) + 3;  // 'tb.bbx' may be negative
   tb.ny = round(tb.ccy/2.494) + 6;
+}
+
+void mk_tdwg2(void){
+  int i, cnt=0;
+
+  tb.tx = (double *)calloc(tb.natm, sizeof(double));
+  tb.ty = (double *)calloc(tb.natm, sizeof(double));
+  tb.tz = (double *)calloc(tb.natm, sizeof(double));
+  
+  for(i=0;i<tb.catm;i++){
+    tb.tx[cnt]=tb.crx[i];
+    tb.ty[cnt]=tb.cry[i];
+    tb.tz[cnt]=tb.LZ1;
+    cnt++;
+  }
+  for(i=0;i<tb.catm;i++){
+    tb.tx[cnt]=tb.brx[i];
+    tb.ty[cnt]=tb.LY - tb.bry[i];
+    tb.tz[cnt]=tb.LZ2;
+    cnt++;
+  }
+  tb.catm = cnt;
+}
+
+void mk_rot2g(void){
+  double gx, gy;
+  double gtx, gty;
+  int i;
+  
+  gx = 0.0;
+  gy = 0.0;
+  for(i=tb.catm;i<tb.catm*2;i++){
+    gx += tb.tx[i];
+    gy += tb.ty[i];
+  }
+  gx /= (double)tb.catm;   // center of G
+  gy /= (double)tb.catm;  
+
+  for(i=tb.catm/2;i<tb.catm;i++){
+    gtx = tb.tx[i] - gx;
+    gty = tb.ty[i] - gy;
+    tb.crx[i-tb.catm]= -gtx;   // rotation (180 degree)
+    tb.cry[i-tb.catm]= -gty;  
+  }
+  for(i=tb.catm/2;i<tb.catm;i++){
+    tb.tx[i] = tb.crx[i-tb.catm] + gx;
+    tb.ty[i] = tb.cry[i-tb.catm] + gy;
+  }
+
 }
 
 void mk_tdwg(void){

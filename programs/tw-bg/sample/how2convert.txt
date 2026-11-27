@@ -1,24 +1,31 @@
+[1] How to convert the super cell into the dia shaped cell.
 
-How to convert the super cell into the dia shaped cell.
+ 1. open the file 'fig6_tdwg.vasp' with VESTA
+ 2. Edit -> Edit Data -> Unit Cell...
+ 3. choose 'Transform...' button
+ 4. Input the following numbers in the
+    'Rotation matrix P' (3x3) as
+      1    0.5    0
+      0    0.5    0
+      0    0      1
+  5. choose 'OK' button
+     -> Yes -> Apply -> OK
 
-1. open the file 'fig6_tdwg.vasp' with VESTA
-2. Edit -> Edit Data -> Unit Cell...
-3. choose 'Transform...' button
-4. Input the following numbers in the
-   'Rotation matrix P' (3x3) as
-     1    0.5    0
-     0    0.5    0
-     0    0      1
- 5. choose 'OK' button
-    -> Yes -> Apply -> OK
+  6. Edit -> Edit Data -> Structure Parameters...
+  7. select the 'Remove duplicate atoms'
+  8. input an appropriate value in the Threshold window
+     (for example, 1e-3)
+  9.   Press 'Apply'
+  10.  to save the structure, you can use the 'Export Data' as
+            File -> Export Data...
 
- 6. Edit -> Edit Data -> Structure Parameters...
- 7. select the 'Remove duplicate atoms'
- 8. input an appropriate value in the Threshold window
-    (for example, 1e-3)
- 9.   Press 'Apply'
- 10.  to save the structure, you can use the 'Export Data' as
-           File -> Export Data...
+[2] The 'fig6_tdwg-d.vasp' file is the transitionally shifted
+ structural file. To obtain this file, comment out the following line
+ in the main.c:
+    mk_rot2g(); // rotate the 2nd Gr
+ as
+ //    mk_rot2g(); // rotate the 2nd Gr
 
-    
+  See the FIG. 9 (a) and (b), PRB 87, 205404 (2013) for more detail.
+
 

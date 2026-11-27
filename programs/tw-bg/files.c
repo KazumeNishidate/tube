@@ -181,8 +181,8 @@ void print_tdwg(void){
   fprintf(tbout," %8.5f  0.0    0.0 \n",tb.LX);
   fprintf(tbout,"  0.0  %8.5f   0.0 \n",tb.LY);
   fprintf(tbout,"  0.0   0.0   20.0\n");
-  fprintf(tbout,"      C \n");
-  fprintf(tbout,"      %d \n",tb.catm);
+  fprintf(tbout,"      C   N\n");
+  fprintf(tbout,"      %d  %d\n",tb.catm/2,tb.catm/2);
   fprintf(tbout,"      C \n");
   
   for(i=0;i<tb.catm;i++){
