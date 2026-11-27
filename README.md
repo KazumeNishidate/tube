@@ -8,7 +8,7 @@
 
 ### How to use.
 
-  The **tube** generates atomic positions of various nanotubes, such as carbon nanotube, h-BN, MoS$_2$, WS$_2$, and TiO$_2$ anatase (101) nanotubes [1-8]. It also can generate atomic positions of twisted bilayer graphene [9].
+  The **tube** generates atomic positions of various nanotubes, such as carbon nanotube, h-BN, MoS$_2$, WS$_2$, and TiO$_2$ anatase (101) nanotubes [1-8]. It also can generate atomic positions of twisted bilayer graphene [9,10].
 
   Type `make` and run the code with the `./mktb` command in the directories. 
   
@@ -77,5 +77,9 @@ You can refer to the Sec. 7.2 of the book, [Computer simulation with C](http://w
 
 [9] K. Uchida, S. Furuya, J. Iwata, and A. Oshiyama, Phys. Rev. B, 90, 155451 (2014).
 [https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.155451](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.155451)
+
+[10] P. Moon and M. Koshino, Phys. Rev. B, 87, 205404 (2013).
+[https://doi.org/10.1103/PhysRevB.87.205404](https://doi.org/10.1103/PhysRevB.87.205404)
+
 
 
